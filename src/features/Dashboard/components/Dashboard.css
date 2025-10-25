@@ -1,0 +1,89 @@
+/* MAIN */
+main {
+	width: 100%;
+	padding: 24px 20px 20px 20px;
+}
+main .main__title {
+	font-size: 28px;
+	font-weight: 600;
+	margin-bottom: 10px;
+}
+main .main__breadcrumbs {
+	display: flex;
+	grid-gap: 6px;
+}
+main .main__breadcrumbs li,
+main .main__breadcrumbs li a {
+	font-size: 14px;
+}
+main .main__breadcrumbs li a {
+	color: var(--blue);
+}
+main .main__breadcrumbs li a.main__active,
+main .main__breadcrumbs li.main__divider {
+	color: var(--dark-grey);
+	pointer-events: none;
+}
+main .main__info-data {
+	margin-top: 36px;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 24px;
+	align-items: stretch;
+}
+main .main__info-data .main__card {
+	padding: 20px;
+	border-radius: 10px;
+	background: var(--light);
+	box-shadow: 4px 4px 16px rgba(0, 0, 0, .05);
+}
+main .main__card .main__head {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+}
+main .main__card .main__head h2 {
+	font-size: 24px;
+	font-weight: 600;
+}
+main .main__card .main__head p {
+	font-size: 14px;
+}
+main .main__card .main__head .icon.up {
+	font-size: 20px;
+	color: var(--green);
+}
+main .main__card .main__head .icon.down {
+	color: var(--red);
+}
+main .main__card .main__progress {
+	display: block;
+	margin-top: 24px;
+	height: 10px;
+	width: 100%;
+	border-radius: 10px;
+	background: var(--grey);
+	overflow-y: hidden;
+	position: relative;
+	margin-bottom: 4px;
+}
+main .main__card .main__progress::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	height: 100%;
+	background: var(--blue);
+	width: var(--value);
+}
+main .main__card .main__label {
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.dashboard__main {
+  background: var(--grey);
+  padding: 20px;
+  border-radius: 10px;
+  min-height: calc(100vh - 100px);
+}

@@ -1,0 +1,22 @@
+
+/* === LAYOUT === */
+.dashboard-view {
+	width: 100vw;
+
+	background-color: var(--grey);
+	height: 100vh;
+}
+
+/* CONTENT */
+#section__content {
+	flex-grow: 1;
+	position: relative;
+	width: calc(100% - 260px);
+	left: 260px;
+	transition: all .3s ease;
+}
+
+#sidebar.hide+#section__content {
+	width: calc(100% - 60px);
+	left: 60px;
+}

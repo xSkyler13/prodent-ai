@@ -1,0 +1,24 @@
+# Detect package manager and run lint-staged accordingly
+if command -v bunx >//null 2>&1; then
+  bunx lint-staged
+  status=$?
+elif command -v pnpm >/dev/null 2>&1; then
+  pnpm dlx lint-staged
+  status=$?
+elif command -v yarn >/dev/null 2>&1; then
+  yarn dlx lint-staged
+  status=$?
+elif command -v npx >/dev/null 2>&1; then
+  npx lint-staged
+  status=$?
+else
+  echo "❌ No se encontró un package manager compatible (bunx, pnpm, yarn, npx)."
+  exit 1
+fi
+
+if [ $status -eq 0 ]; then
+  echo "✅ Pre-commit: todos los archivos pasaron lint-staged."
+else
+  echo "❌ Pre-commit: error en lint-staged. Revisa los mensajes anteriores para detalles."
+  exit 1
+fi

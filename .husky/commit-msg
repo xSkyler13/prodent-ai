@@ -1,0 +1,39 @@
+#
+# ===============================
+# 🚦 Commit Message Validator 🚦
+# ===============================
+# Colores ANSI
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+CYAN='\033[0;36m'
+BOLD='\033[1m'
+RESET='\033[0m'
+
+mensaje="$(cat $1)"
+patronRequerido="^(feat|fix|docs|style|refactor|test|chore)(\([a-zA-Z0-9_-]+\))?: .+$"
+if ! [[ $mensaje =~ $patronRequerido ]]; then
+  echo "\n${RED}${BOLD}──────────────────────────────────────────────${RESET}"
+  echo "${RED}${BOLD}🚨  Mensaje de commit incorrecto!!${RESET}"
+  echo "${RED}${BOLD}──────────────────────────────────────────────${RESET}"
+  echo "\n${YELLOW}${BOLD}Formato requerido:${RESET}"
+  echo "  ${CYAN}<tipo>[opcional alcance]: <descripción en modo imperativo>${RESET}"
+  echo "\n${BLUE}${BOLD}Tipos permitidos:${RESET}"
+  echo "  ${GREEN}feat${RESET}      | Nueva funcionalidad"
+  echo "  ${GREEN}fix${RESET}       | Corrección de errores"
+  echo "  ${GREEN}docs${RESET}      | Documentación"
+  echo "  ${GREEN}style${RESET}     | Formato"
+  echo "  ${GREEN}refactor${RESET}  | Refactorización"
+  echo "  ${GREEN}test${RESET}      | Pruebas"
+  echo "  ${GREEN}chore${RESET}     | Mantenimiento"
+  echo "\n${YELLOW}${BOLD}Ejemplos / Examples:${RESET}"
+  echo "  ${CYAN}feat(auth): agrega validación de usuario${RESET}"
+  echo "  ${CYAN}fix(products): corrige error en el listado de productos${RESET}"
+  echo "  ${CYAN}docs: actualiza documentación de configuración${RESET}"
+  echo "${RED}${BOLD}──────────────────────────────────────────────${RESET}"
+  echo "\n${BOLD}Tu mensaje de commit fue:${RESET}"
+  echo "❌ ${RED}${BOLD}$mensaje${RED}${BOLD}"
+  echo "\n${RED}${BOLD}──────────────────────────────────────────────${RESET}\n"
+  exit 1
+fi
